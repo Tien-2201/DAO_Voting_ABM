@@ -1,0 +1,21 @@
+{
+  "proposal_rows": 20,
+  "vote_rows": 4279,
+  "unique_voters": 836,
+  "unique_proposals_with_votes": 20,
+  "vp_min": 2.11e-16,
+  "vp_max": 15003219.467981605,
+  "vp_mean": 110429.39375342689,
+  "vp_median": 0.438,
+  "missing_by_column": {
+    "dao_id": 0,
+    "proposal_id": 0,
+    "vote_id": 0,
+    "voter": 0,
+    "voting_power": 0,
+    "vp_by_strategy": 0,
+    "choice": 0,
+    "created": 0,
+    "vp_state": 0
+  }
+}
