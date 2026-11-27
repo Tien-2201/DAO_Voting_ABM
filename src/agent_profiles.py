@@ -136,11 +136,11 @@ def build_agent_profiles(
             ),
 
             "participation_propensity": profile.get(
-                "participation_propensity"
+                "participation_propensity", profile.get("observed_participation_rate")
             ),
 
             "participation_propensity_source": profile.get(
-                "participation_propensity_source"
+                "participation_propensity_source", "observed_frequency_proxy"
             ),
 
             "participation_group": profile.get(

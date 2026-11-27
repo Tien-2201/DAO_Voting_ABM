@@ -17,5 +17,14 @@
     "choice": 0,
     "created": 0,
     "vp_state": 0
+  },
+  "source": {
+    "provider": "Snapshot Hub GraphQL",
+    "endpoint": "https://hub.snapshot.org/graphql",
+    "space": "uniswapgovernance.eth",
+    "proposal_filter": "most recent closed proposals",
+    "fetched_at_utc": "2026-11-27T11:08:05+00:00",
+    "dropped_votes_nonpositive_or_invalid_vp": 0,
+    "dropped_duplicate_votes": 0
   }
 }

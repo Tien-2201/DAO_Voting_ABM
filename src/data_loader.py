@@ -30,6 +30,8 @@ def load_csv(filename: str) -> pd.DataFrame:
 
     try:
         df = pd.read_csv(file_path)
+        if df.empty:
+            raise ValueError(f"File CSV rỗng: {filename}")
     except Exception as error:
         raise RuntimeError(
             f"Lỗi khi đọc file {filename}: {error}"
@@ -67,33 +69,17 @@ def load_uniswap_dataset() -> dict:
     cho mô hình DAO Voting ABM.
     """
 
-    dataset = {
-        "votes": load_csv("votes.csv"),
-        "proposals": load_csv("proposals.csv"),
-        "proposals_enriched": load_csv(
-            "proposals_enriched.csv"
-        ),
-        "agent_profiles": load_csv(
-            "agent_profiles.csv"
-        ),
-        "proposal_concentration": load_csv(
-            "proposal_concentration.csv"
-        ),
-        "agent_rank_stability": load_csv(
-            "agent_rank_stability.csv"
-        ),
-        "agent_top10_persistence": load_csv(
-            "agent_top10_persistence.csv"
-        ),
-        "proposal_strategy_check": load_csv(
-            "proposal_strategy_check.csv"
-        ),
-        "vote_score_validation": load_csv(
-            "vote_score_validation.csv"
-        ),
-        "inspection_summary": load_json(
-            "inspection_summary.json"
-        ),
-    }
+    required = {"votes.csv", "proposals.csv", "agent_profiles.csv", "inspection_summary.json"}
+    for filename in required:
+        if not (DATA_DIR / filename).exists():
+            raise FileNotFoundError(f"Thiếu dataset cốt lõi: {DATA_DIR / filename}")
+    core = {"votes": load_csv("votes.csv"), "proposals": load_csv("proposals.csv"),
+            "agent_profiles": load_csv("agent_profiles.csv"), "inspection_summary": load_json("inspection_summary.json")}
+    optional_csv = ["proposals_enriched.csv", "proposal_concentration.csv", "agent_rank_stability.csv",
+                    "agent_top10_persistence.csv", "proposal_strategy_check.csv", "vote_score_validation.csv"]
+    for filename in optional_csv:
+        key = filename.removesuffix(".csv")
+        core[key] = load_csv(filename) if (DATA_DIR / filename).exists() else pd.DataFrame()
+    dataset = core
 
     return dataset

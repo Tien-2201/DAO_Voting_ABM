@@ -25,14 +25,14 @@ def main():
     # 2. Kiểm tra Vote ID trùng lặp
     duplicate_errors = check_duplicate_values(
         votes,
-        "id",
+        "vote_id",
         "votes"
     )
 
     # 3. Kiểm tra Voting Power
     positive_errors = check_positive_values(
         votes,
-        "vp",
+        "voting_power",
         "votes"
     )
 

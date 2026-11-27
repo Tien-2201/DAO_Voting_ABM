@@ -33,7 +33,7 @@ def main():
 
     # Sắp xếp Agent theo Voting Power giảm dần
     sorted_votes = sorted(
-        result["votes"],
+        [vote for vote in result["votes"] if vote["participated"]],
         key=lambda vote: vote["voting_power"],
         reverse=True
     )

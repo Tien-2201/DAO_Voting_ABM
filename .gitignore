@@ -1,54 +1,16 @@
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Node.js
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Python
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-env/
-
-# Virtual environments
-ENV/
-
-# IDE and editor
-.vscode/
-.idea/
-*.swp
-
-# Operating system
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+*.log
 .DS_Store
 Thumbs.db
-desktop.ini
+data/results/*
+!data/results/.gitkeep
 
-# Logs
-*.log
-logs/
-
-# Build outputs
-dist/
-build/
-out/
-
-# Test and cache
-.coverage
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Temporary files
-*.tmp
-*.bak
-*.old
+# downloaded data (re-created by the app on first run)
+data/real/uniswap_governance/*
+!data/real/uniswap_governance/.gitkeep
